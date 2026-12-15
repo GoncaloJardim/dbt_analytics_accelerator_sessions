@@ -7,5 +7,6 @@ select
   purchase_ts,
   product_name,
   marketing_channel,
-  usd_price
+  usd_price,
+  country_code
 from {{ source('elist_data_modelling','stg_orders') }}
