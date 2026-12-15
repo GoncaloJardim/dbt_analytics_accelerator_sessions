@@ -1,0 +1,12 @@
+version: 2 #this is the version of the yml file that dbt needs to run on
+
+sources:
+  - name: elist_data_modelling
+
+    schema: elist_data_modelling
+
+    tables:
+      - name: stg_orders # the real BQ table that now lives in the elist_data_modelling dataset
+
+      - name: stg_regions #
+
