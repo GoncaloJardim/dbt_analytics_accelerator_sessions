@@ -6,7 +6,16 @@ sources:
     schema: elist_data_modelling
 
     tables:
-      - name: stg_orders # the real BQ table that now lives in the elist_data_modelling dataset
+      - name: stg_orders # the real BQ table that now lives in the elist_data_modelling 
+        columns:
+          - name: order_id
+            tests: 
+              - unique
+              - not_null
+
+          - name: user_id
+            tests: 
+              - unique  
 
       - name: stg_regions #
 
