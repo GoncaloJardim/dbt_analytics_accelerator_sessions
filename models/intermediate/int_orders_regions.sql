@@ -1,6 +1,7 @@
 -- lets pull all the data from stg_orders, 
 -- join with stg_regions
 -- add add the column region coming from the stg_regions table
+{{ config(materialized='table') }}
 
 select 
   o.*,
