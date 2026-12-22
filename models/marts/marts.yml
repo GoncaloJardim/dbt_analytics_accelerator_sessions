@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "One row per customer, with lifetime value, segment and churn status."
+    columns:
+      - name: customer_id
+        description: "The customer (user_id in the orders data)."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['one-time', 'repeat', 'loyal']
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['active', 'at risk', 'churned']
+      - name: lifetime_orders
+        data_tests:
+          - not_null

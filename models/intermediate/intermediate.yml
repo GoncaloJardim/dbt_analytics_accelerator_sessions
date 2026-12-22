@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_orders_regions
+    description: "One row per order_id, joined with the regions table to understand the source of each order."
+    columns:
+      - name: order_id
+        description: "The unique id of an order."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: " the id of the customer that purchased the order."
+        data_tests:
+          - not_null
+          
